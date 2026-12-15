@@ -418,6 +418,27 @@ test('supported herdr tty stream', () => {
 	}), true);
 });
 
+test('supported CodeBuddy (vscode fork) no stream supplied', () => {
+	assert.strictEqual(isSupported({
+		env: {
+			TERM_PROGRAM: 'codebuddy',
+			TERM_PROGRAM_VERSION: '1.122.1',
+		},
+	}), true);
+});
+
+test('supported CodeBuddy (vscode fork) tty stream', () => {
+	assert.strictEqual(isSupported({
+		env: {
+			TERM_PROGRAM: 'codebuddy',
+			TERM_PROGRAM_VERSION: '1.122.1',
+		},
+		stream: {
+			isTTY: true,
+		},
+	}), true);
+});
+
 test('empty env not supported', () => {
 	assert.ok(!isSupported({env: {}}));
 });

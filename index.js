@@ -115,6 +115,12 @@ export function createSupportsHyperlinks(stream) {
 				return true;
 			}
 
+			case 'codebuddy': {
+				// CodeBuddy is a VS Code fork, but it sets its own `TERM_PROGRAM`.
+				// https://www.codebuddy.ai
+				return true;
+			}
+
 		// No default
 		}
 	}
